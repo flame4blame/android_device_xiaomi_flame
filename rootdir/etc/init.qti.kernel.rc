@@ -29,22 +29,7 @@
 # OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #=============================================================================
-import /vendor/etc/init/hw/init.qti.kernel.test.rc
 import /vendor/etc/init/hw/init.qti.kernel.target.rc
-
-service memory-init-boot /vendor/bin/sh /vendor/bin/init.kernel.init_boot-memory.sh
-    class core
-    user root
-    group root
-    disabled
-    oneshot
-
-service memory-post-boot /vendor/bin/sh /vendor/bin/init.kernel.post_boot-memory.sh
-    class core
-    user root
-    group root
-    disabled
-    oneshot
 
 on early-init
     # Set the console loglevel to < KERN_WARN
@@ -65,9 +50,6 @@ on early-init
     write /proc/sys/kernel/sched_boost 1
 
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
-
-on init
-    start memory-init-boot
 
 on post-fs
     # Create cgroup mount point for memory
@@ -163,7 +145,6 @@ on property:sys.boot_completed=1
     write /sys/block/dm-2/queue/read_ahead_kb 512
     start kernel-boot
     start kernel-post-boot
-    start memory-post-boot
 
 on charger
     start kernel-post-boot
