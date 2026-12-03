@@ -151,9 +151,6 @@ if [ -f /sys/devices/soc0/chip_family ]; then
 fi
 
 case "$chipfamily" in
-  "0x84")
-          /vendor/bin/sh /vendor/bin/init.kernel.post_boot-parrot.sh
-          ;;
   "0x8d")
           /vendor/bin/sh /vendor/bin/init.kernel.post_boot-ravelin.sh
           ;;
