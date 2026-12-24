@@ -31,7 +31,7 @@
 <!-- SPDX-License-Identifier: BSD-3-Clause-Clear                                        -->
 <resource_manager_info>
     <config_params>
-        <param key="native_audio_mode" value="multiple_mix_dsp"/>
+        <param key="native_audio_mode" value="false"/>
         <!-- Uncomment HIFI Filter Headphones related sections when set this
              hifi_filter key to true -->
         <param key="hifi_filter" value="false"/>
@@ -44,10 +44,12 @@
         <param key="dummy_dev_enable" value ="true" />
     </config_params>
     <config_volume>
-        <use_volume_set_param>0</use_volume_set_param>
+        <use_volume_set_param>1</use_volume_set_param>
         <supported_streams>
             <supported_stream>PAL_STREAM_ULTRA_LOW_LATENCY</supported_stream>
             <supported_stream>PAL_STREAM_COMPRESSED</supported_stream>
+            <supported_stream>PAL_STREAM_PCM_OFFLOAD</supported_stream>
+            <supported_stream>PAL_STREAM_VOIP_RX</supported_stream>
         </supported_streams>
     </config_volume>
     <config_lpm>
@@ -79,7 +81,7 @@
     <config_voice>
         <vsid>0xB3000000</vsid>
         <loopbackDelay>1000</loopbackDelay>
-        <maxVolIndex>5</maxVolIndex>
+        <maxVolIndex>11</maxVolIndex>
         <mode_map>
             <modepair key="0x11C05000" value="0xB3000001"/>
             <modepair key="0x11DC5000" value="0xB3000001"/>
@@ -104,6 +106,24 @@
             </usecase>
             <usecase>
                 <name>PAL_STREAM_DEEP_BUFFER</name>
+                <!-- lct audio add for cit begin -->
+                <custom-config key="main-mic">
+                    <channels>1</channels>
+                    <snd_device_name>main-mic</snd_device_name>
+                </custom-config>
+                <custom-config key="top-mic">
+                    <channels>1</channels>
+                    <snd_device_name>top-mic</snd_device_name>
+                </custom-config>
+                <custom-config key="back-mic">
+                    <channels>1</channels>
+                    <snd_device_name>back-mic</snd_device_name>
+                </custom-config>
+                <custom-config key="default-mic">
+                    <channels>1</channels>
+                    <snd_device_name>handset-mic</snd_device_name>
+                </custom-config>
+                <!-- lct audio add for cit end -->
             </usecase>
             <usecase>
                 <name>PAL_STREAM_VOIP_TX</name>
@@ -219,6 +239,9 @@
             <usecase>
                 <name>PAL_STREAM_ULTRA_LOW_LATENCY</name>
             </usecase>
+            <usecase>
+                <name>PAL_STREAM_LOOPBACK</name>
+            </usecase>
             <ec_rx_device>
                 <id>PAL_DEVICE_OUT_WIRED_HEADSET</id>
                 <id>PAL_DEVICE_OUT_WIRED_HEADPHONE</id>
@@ -287,6 +310,9 @@
             <channels>1</channels>
             <samplerate>48000</samplerate>
             <bit_width>16</bit_width>
+            <ec_rx_device>
+                <id>PAL_DEVICE_OUT_USB_HEADSET</id>
+            </ec_rx_device>
             <snd_device_name>usb-headset-mic</snd_device_name>
             <usecase>
                 <name>PAL_STREAM_VOIP_TX</name>
@@ -305,6 +331,35 @@
             <usecase>
                 <name>PAL_STREAM_ULTRA_LOW_LATENCY</name>
             </usecase>
+        </in-device>
+        <in-device>
+            <id>PAL_DEVICE_IN_USB_DEVICE</id>
+            <back_end_name>USB_AUDIO-TX</back_end_name>
+            <max_channels>1</max_channels>
+            <channels>1</channels>
+            <samplerate>48000</samplerate>
+            <bit_width>16</bit_width>
+            <snd_device_name>usb-headset-mic</snd_device_name>
+            <usecase>
+                <name>PAL_STREAM_VOIP_TX</name>
+            </usecase>
+            <usecase>
+                <name>PAL_STREAM_LOW_LATENCY</name>
+            </usecase>
+            <usecase>
+                <name>PAL_STREAM_DEEP_BUFFER</name>
+            </usecase>
+            <usecase>
+                <name>PAL_STREAM_VOICE_CALL</name>
+                <priority>1</priority>
+                <sidetone_mode>HW</sidetone_mode>
+            </usecase>
+            <usecase>
+                <name>PAL_STREAM_ULTRA_LOW_LATENCY</name>
+            </usecase>
+            <ec_rx_device>
+                <id>PAL_DEVICE_OUT_SPEAKER</id>
+            </ec_rx_device>
         </in-device>
         <in-device>
             <id>PAL_DEVICE_IN_FM_TUNER</id>
@@ -388,7 +443,7 @@
         </in-device>
         <out-device>
             <id>PAL_DEVICE_NONE</id>
-            <back_end_name>CODEC_DMA-LPAIF_WSA-RX-0</back_end_name>
+            <back_end_name>CODEC_DMA-LPAIF_RXTX-RX-0</back_end_name>
             <max_channels>2</max_channels>
             <channels>1</channels>
             <snd_device_name>none</snd_device_name>
@@ -397,13 +452,87 @@
         </out-device>
         <out-device>
             <id>PAL_DEVICE_OUT_SPEAKER</id>
-            <back_end_name>CODEC_DMA-LPAIF_WSA-RX-0</back_end_name>
+            <back_end_name>CODEC_DMA-LPAIF_RXTX-RX-1</back_end_name>
             <max_channels>2</max_channels>
             <channels>1</channels>
             <samplerate>48000</samplerate>
             <bit_width>16</bit_width>
             <snd_device_name>speaker</snd_device_name>
-            <speaker_protection_enabled>1</speaker_protection_enabled>
+            <!-- lct audio add for cit begin -->
+            <usecase>
+                <name>PAL_STREAM_LOW_LATENCY</name>
+                <sidetone_mode>HW</sidetone_mode>
+                <custom-config key="speaker-top">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-top</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-bot">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-bot</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-rd">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-rd</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-lu">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-lu</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-ru">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-ru</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-ld">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-ld</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-default">
+                    <channels>1</channels>
+                    <snd_device_name>speaker</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-clean">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-clean</snd_device_name>
+                </custom-config>
+            </usecase>
+            <usecase>
+                <name>PAL_STREAM_PCM_OFFLOAD</name>
+                <sidetone_mode>HW</sidetone_mode>
+                <custom-config key="speaker-top">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-top</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-bot">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-bot</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-rd">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-rd</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-lu">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-lu</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-ru">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-ru</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-ld">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-ld</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-default">
+                    <channels>1</channels>
+                    <snd_device_name>speaker</snd_device_name>
+                </custom-config>
+                <custom-config key="speaker-clean">
+                    <channels>1</channels>
+                    <snd_device_name>speaker-clean</snd_device_name>
+                </custom-config>
+            </usecase>
+            <!-- lct audio add for cit end -->
+            <speaker_protection_enabled>0</speaker_protection_enabled>
             <fractional_sr>0</fractional_sr>
             <!-- To enable external EC reference the flag extec_ref_enabled must be added as 1 -->
             <ext_ec_ref_enabled>0</ext_ec_ref_enabled>
@@ -692,7 +821,7 @@
             <name>PAL_STREAM_VOIP_TX</name>
                 <policies>
                     <ec_ref>
-                        <disabled_stream>PAL_STREAM_LOW_LATENCY</disabled_stream>
+                        <!-- lct delete PAL_STREAM_LOW_LATENCY -->
                         <disabled_stream>PAL_STREAM_GENERIC</disabled_stream>
                     </ec_ref>
                 </policies>
@@ -922,13 +1051,13 @@
             <param support_nlpi_switch="true" />
             <param transit_to_non_lpi_on_charging="false" />
             <!-- Param used to indicate if SVA has dedicated back end path and ports not conflicting with other audio paths  -->
-            <param dedicated_sva_path="true" />
+            <param dedicated_sva_path="false" />
             <param dedicated_headset_path="false" />
             <param lpi_enable="true" />
             <param enable_debug_dumps="false" />
-            <param concurrent_capture="true" />
-            <param concurrent_voice_call="true" />
-            <param concurrent_voip_call="true" />
+            <param concurrent_capture="false" />
+            <param concurrent_voice_call="false" />
+            <param concurrent_voip_call="false" />
             <param low_latency_bargein_enable="false" />
             <param mmap_enable="true" />
             <param mmap_buffer_duration="5000" />
@@ -1131,8 +1260,8 @@
             <param client_capture_read_delay="2000" />
             <operating_modes>
                 <low_power capture_profile_handset="SINGLE_MIC_16KHZ_16BIT_RAW_LPI" capture_profile_headset="SINGLE_MIC_16KHZ_16BIT_HEADSET_RAW_LPI"/>
-                <high_performance capture_profile_handset="DUAL_MIC_16KHZ_16BIT_RAW_NLPI" capture_profile_headset="SINGLE_MIC_16KHZ_16BIT_HEADSET_RAW_NLPI"/>
-                <high_performance_and_charging capture_profile_handset="DUAL_MIC_16KHZ_16BIT_RAW_NLPI" capture_profile_headset="SINGLE_MIC_16KHZ_16BIT_HEADSET_RAW_NLPI"/>
+                <high_performance capture_profile_handset="SINGLE_MIC_16KHZ_16BIT_RAW_NLPI" capture_profile_headset="SINGLE_MIC_16KHZ_16BIT_HEADSET_RAW_NLPI"/>
+                <high_performance_and_charging capture_profile_handset="SINGLE_MIC_16KHZ_16BIT_RAW_NLPI" capture_profile_headset="SINGLE_MIC_16KHZ_16BIT_HEADSET_RAW_NLPI"/>
             </operating_modes>
             <module_params>
                 <param module_type="HOTWORD" />
