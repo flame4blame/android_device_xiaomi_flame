@@ -22,6 +22,9 @@ PRODUCT_PACKAGES += \
     WifiResFlameRedmi \
     WifiResFlameRedmiCN
 
+# Power
+$(call soong_config_set,qtipower,tap_to_wake_node,/sys/class/touch/touch_dev/gesture_double_tap_enabled)
+
 # Rootdir
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/init.flame.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.flame.rc
